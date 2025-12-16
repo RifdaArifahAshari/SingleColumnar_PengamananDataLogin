@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow border-0">
+                <div class="card-header bg-warning text-dark p-4">
+                    <h3 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Edit Profil & Data Medis</h3>
+                </div>
+                <div class="card-body p-4">
+                    
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle-fill me-2"></i>
+                        <strong>Info:</strong> Silakan ganti data yang ingin diubah. Data akan otomatis <strong>dienkripsi ulang</strong> saat disimpan.
+                    </div>
+
+                    <form method="POST">
+                        
+                        <div class="mb-3">
+                            <label class="fw-bold">Username</label>
+                            <input type="text" class="form-control bg-light" value="{{ user[0] }}" readonly>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="fw-bold">Nama Lengkap</label>
+                            <input type="text" name="name" class="form-control" value="{{ user[2] }}" required>
+                        </div>
+
+                        <hr>
+                        <p class="text-muted small mb-3 fw-bold text-uppercase">Data Enkripsi Baru:</p>
+
+                        <div class="mb-3">
+                            <label class="fw-bold text-danger">Password Baru</label>
+                            <input type="text" name="password" class="form-control" placeholder="Masukkan password baru/lama" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="fw-bold">Email Baru</label>
+                            <input type="email" name="email" class="form-control" placeholder="Masukkan email baru" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="fw-bold">No. Telepon Baru</label>
+                            <input type="text" name="phone" class="form-control" placeholder="Masukkan no hp baru" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="fw-bold">Keluhan Baru</label>
+                            <textarea name="complaint" class="form-control" rows="4" placeholder="Tulis keluhan baru..." required></textarea>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="bg-light p-3 rounded border border-warning mb-4">
+                            <label class="fw-bold text-dark mb-2">Kunci Privat (Secret Key)</label>
+                            <input type="password" name="key" class="form-control border-warning" placeholder="Kunci untuk mengacak data ini" required>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-warning py-3 fw-bold">Simpan & Enkripsi Ulang</button>
+                            <a href="{{ url_for('profile') }}" class="btn btn-outline-secondary">Batal</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

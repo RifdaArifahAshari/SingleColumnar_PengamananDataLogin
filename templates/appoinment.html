@@ -1,0 +1,119 @@
+{% extends "base.html" %} {% block content %}
+<div
+  class="container-fluid page-header py-5 mb-5 wow fadeIn"
+  data-wow-delay="0.1s"
+>
+  <div class="container text-center py-5 mt-4">
+    <h1 class="display-2 text-white mb-3 animated slideInDown">
+      Buat Janji Temu
+    </h1>
+    <nav aria-label="breadcrumb animated slideInDown">
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="/">Halaman Utama</a></li>
+        <li class="breadcrumb-item" aria-current="page">Buat Janji Temu</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+<div class="container-fluid py-5">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+        <h1 class="display-6 mb-4">Kesehatan Anda adalah Prioritas Kami</h1>
+        <p>
+          Kami berkomitmen memberikan pelayanan kesehatan yang aman, nyaman, dan
+          terpercaya. Didukung oleh tenaga medis profesional dan berpengalaman.
+        </p>
+        <p class="mb-4">
+          Menggunakan teknologi modern untuk meningkatkan kualitas layanan.
+          Kesehatan dan keselamatan pasien selalu menjadi prioritas utama kami.
+        </p>
+        <div class="d-flex align-items-start wow fadeIn" data-wow-delay="0.3s">
+          <div class="icon-box-primary">
+            <i class="bi bi-geo-alt text-dark fs-1"></i>
+          </div>
+          <div class="ms-3">
+            <h5>Alamat</h5>
+            <span>Dokter Cipto, Semarang Timur</span>
+          </div>
+        </div>
+        <hr />
+        <div class="d-flex align-items-start wow fadeIn" data-wow-delay="0.4s">
+          <div class="icon-box-primary">
+            <i class="bi bi-clock text-dark fs-1"></i>
+          </div>
+          <div class="ms-3">
+            <h5>Jam Oprasional</h5>
+            <span>Senin-Minggu, 24 Jam</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
+        <h2 class="mb-4">Buat Janji Temu</h2>
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="form-floating">
+              <input
+                type="text"
+                class="form-control"
+                id="name"
+                placeholder="Your Name"
+              />
+              <label for="name">Masukkan Nama</label>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-floating">
+              <input
+                type="email"
+                class="form-control"
+                id="mail"
+                placeholder="Your Email"
+              />
+              <label for="mail">Masukkan Email</label>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-floating">
+              <input
+                type="text"
+                class="form-control"
+                id="mobile"
+                placeholder="Your Mobile"
+              />
+              <label for="mobile">Masukkan Nomor HP</label>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-floating">
+              <select class="form-select" id="service">
+                <option selected>Pathology Testing</option>
+                <option value="">Microbiology Tests</option>
+                <option value="">Biochemistry Tests</option>
+                <option value="">Histopatology Tests</option>
+              </select>
+              <label for="service">Layanan Kesehatan</label>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="form-floating">
+              <textarea
+                class="form-control"
+                placeholder="Leave a message here"
+                id="message"
+                style="height: 130px"
+              ></textarea>
+              <label for="message">Pesan</label>
+            </div>
+          </div>
+          <div class="col-12 text-center">
+            <button class="btn btn-primary w-100 py-3" type="submit">
+              Kirim
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

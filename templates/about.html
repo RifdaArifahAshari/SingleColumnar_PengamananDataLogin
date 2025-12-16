@@ -1,0 +1,81 @@
+{% extends "base.html" %} {% block content %}
+<div
+  class="container-fluid page-header py-5 mb-5 wow fadeIn"
+  data-wow-delay="0.1s"
+>
+  <div class="container text-center py-5 mt-4">
+    <h1 class="display-2 text-white mb-3 animated slideInDown">
+      Profil Pasien
+    </h1>
+    <nav aria-label="breadcrumb animated slideInDown">
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item text-white">
+          Selamat Datang, <strong>{{ session.get('user') }}</strong>
+        </li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<div class="container-fluid py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="card shadow-sm border-0 rounded-3">
+          <div class="card-body p-5 text-center">
+            <div class="mb-4">
+              <div
+                class="d-inline-block p-4 rounded-circle bg-light shadow-sm text-primary"
+              >
+                <i class="bi bi-person-circle" style="font-size: 4rem"></i>
+              </div>
+            </div>
+
+            <h2 class="mb-3">Halo, {{ session.get('user') }}!</h2>
+            <p class="lead text-muted mb-4">
+              Selamat datang di Dashboard Informasi Pasien RS Mutiara.
+            </p>
+
+            <div class="row g-4 justify-content-center mb-4">
+              <div class="col-sm-6">
+                <div class="p-3 border rounded bg-light">
+                  <h5 class="text-primary mb-1">
+                    <i class="bi bi-shield-check me-2"></i>Status Akun
+                  </h5>
+                  <small class="text-muted fw-bold"
+                    >Aktif & Terverifikasi</small
+                  >
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="p-3 border rounded bg-light">
+                  <h5 class="text-primary mb-1">
+                    <i class="bi bi-calendar-check me-2"></i>Terdaftar Sejak
+                  </h5>
+                  <small class="text-muted fw-bold">2024</small>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="alert alert-info border-0 d-flex align-items-center"
+              role="alert"
+            >
+              <i class="bi bi-info-circle-fill fs-4 me-3"></i>
+              <div class="text-start">
+                <strong>Informasi Penting:</strong>
+                <p class="mb-0 small">
+                  Data rekam medis Anda tersimpan aman di sistem kami. Jika Anda
+                  membutuhkan akses detail data medis atau ingin melakukan
+                  dekripsi data, silakan hubungi bagian administrasi rumah sakit
+                  atau gunakan layanan konsultasi dokter.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %} {% block content %}
+<div class="container-fluid header-carousel px-0 mb-5">
+  <div
+    id="header-carousel"
+    class="carousel slide carousel-fade"
+    data-bs-ride="carousel"
+  >
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img
+          class="w-100"
+          src="{{ url_for('static', filename='img/carousel-1.jpg') }}"
+          alt="Image"
+        />
+        <div class="carousel-caption">
+          <div class="container">
+            <div class="row justify-content-start">
+              <div class="col-lg-7 text-start">
+                <h1 class="display-1 text-white animated slideInRight mb-3">
+                  Perlindungan Data Medis
+                </h1>
+                <p class="mb-5 animated slideInRight">
+                  Kami melindungi data pasien dengan menerapkan algoritma
+                  Columnar Transposition Cipher untuk menjaga kerahasiaan dan
+                  keamanan informasi.
+                </p>
+                <a
+                  href="/login"
+                  class="btn btn-primary py-3 px-5 animated slideInRight"
+                  >Login Staff</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container-fluid py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="service-item">
+          <div class="icon-box-primary mb-4">
+            <i class="bi bi-shield-lock text-dark"></i>
+          </div>
+          <h5 class="mb-3">Data Encryption</h5>
+          <p class="mb-4">
+            Seluruh data pasien yang dimasukkan ke dalam sistem akan dienkripsi
+            menggunakan metode transposition cipher sebelum disimpan ke database
+            guna menjaga keamanan dan privasi informasi.
+          </p>
+        </div>
+      </div>
+      <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.3s">
+        <div class="service-item">
+          <div class="icon-box-primary mb-4">
+            <i class="bi bi-key text-dark"></i>
+          </div>
+          <h5 class="mb-3">Private Key Access</h5>
+          <p class="mb-4">
+            Hanya pemegang kunci privat yang sah yang dapat mendekripsi dan
+            membaca data rekam medis pasien.
+          </p>
+        </div>
+      </div>
+      <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.5s">
+        <div class="service-item">
+          <div class="icon-box-primary mb-4">
+            <i class="bi bi-database-check text-dark"></i>
+          </div>
+          <h5 class="mb-3">Secure Database</h5>
+          <p class="mb-4">
+            Database SQLite kami terlindungi dari akses tidak sah. Data tampak
+            acak bagi peretas.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

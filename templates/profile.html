@@ -1,0 +1,117 @@
+{% extends "base.html" %} 
+
+{% block content %}
+<div class="container-fluid page-header py-5 mb-5 wow fadeIn" data-wow-delay="0.1s">
+  <div class="container text-center py-5 mt-4">
+    <h1 class="display-2 text-white mb-3 animated slideInDown">
+      Profil Pasien
+    </h1>
+    <nav aria-label="breadcrumb animated slideInDown">
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item text-white">
+          Selamat Datang, <strong>{{ session.get('user') }}</strong>
+        </li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<div class="container-fluid py-5">
+  <div class="container">
+    <div class="row g-5">
+      
+      <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="mb-4">
+          <h2 class="mb-0">Data Rekam Medis</h2>
+        </div>
+        
+        <p class="mb-4 text-muted">
+          Data pribadi Anda (kecuali Username) tersimpan dalam format
+          terenkripsi. Gunakan kunci privat untuk mendekripsinya.
+        </p>
+
+        <div class="bg-white p-4 rounded border shadow-sm" style="position: relative">
+          
+          <div class="mb-3">
+            <small class="text-muted fw-bold text-uppercase">Password (Encrypted)</small>
+            <div class="font-monospace bg-light p-2 border rounded text-danger small text-break" style="white-space: pre-wrap">{{ user[1] }}</div>
+          </div>
+
+          <div class="mb-3">
+            <small class="text-muted fw-bold text-uppercase">Nama Lengkap (Encrypted)</small>
+            <div class="font-monospace bg-light p-2 border rounded text-primary text-break" style="white-space: pre-wrap">{{ user[2] }}</div>
+          </div>
+
+          <div class="mb-3">
+            <small class="text-muted fw-bold text-uppercase">Email (Encrypted)</small>
+            <div class="font-monospace bg-light p-2 border rounded text-primary text-break" style="white-space: pre-wrap">{{ user[5] }}</div>
+          </div>
+
+          <div class="mb-3">
+            <small class="text-muted fw-bold text-uppercase">Keluhan (Encrypted)</small>
+            <div class="font-monospace bg-light p-2 border rounded text-primary text-break" style="white-space: pre-wrap">{{ user[3] }}</div>
+          </div>
+
+          <div class="mb-3">
+            <small class="text-muted fw-bold text-uppercase">No. Telepon (Encrypted)</small>
+            <div class="font-monospace bg-light p-2 border rounded text-primary text-break" style="white-space: pre-wrap">{{ user[4] }}</div>
+          </div>
+
+          <div class="mt-4 pt-3 border-top">
+            <a href="{{ url_for('edit_profile') }}" class="btn btn-warning w-100 fw-bold shadow-sm py-2">
+                <i class="bi bi-pencil-square me-2"></i>Edit Profil / Update Data
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+        <h2 class="mb-4">Dekripsi Data</h2>
+        <p class="mb-4">
+          Salin kode acak di samping (Ciphertext), lalu masukkan ke kolom di
+          bawah ini bersama Kunci Privat Anda untuk melihat data asli.
+        </p>
+
+        <div class="bg-primary p-5 rounded text-white position-sticky" style="top: 100px">
+          <form method="POST">
+            <div class="form-floating mb-3">
+              <textarea
+                class="form-control text-dark font-monospace"
+                name="ciphertext"
+                placeholder="Ciphertext"
+                style="height: 120px"
+                required
+              ></textarea>
+              <label class="text-dark">Tempel Ciphertext di sini</label>
+            </div>
+            <div class="form-floating mb-3">
+              <input
+                type="password"
+                class="form-control text-dark"
+                name="key"
+                placeholder="Key"
+                required
+              />
+              <label class="text-dark">Kunci Privat Anda</label>
+            </div>
+            <button class="btn btn-light w-100 py-3 text-primary fw-bold" type="submit">
+              Dekripsi Sekarang
+            </button>
+          </form>
+
+          {% if result %}
+          <div class="mt-4 p-4 bg-white text-primary rounded text-center border border-white shadow-lg">
+            <p class="mb-1 text-uppercase small fw-bold text-dark opacity-50">
+              HASIL DATA ASLI:
+            </p>
+            <h3 class="mb-0 fw-bold">{{ result }}</h3>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</div>
+{% endblock %}

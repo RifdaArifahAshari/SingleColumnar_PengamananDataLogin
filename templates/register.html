@@ -1,0 +1,136 @@
+{% extends "base.html" %} {% block content %}
+<div
+  class="container-fluid page-header py-5 mb-5 wow fadeIn"
+  data-wow-delay="0.1s"
+>
+  <div class="container text-center py-5 mt-4">
+    <h1 class="display-2 text-white mb-3 animated slideInDown">
+      Pendaftaran Pasien
+    </h1>
+  </div>
+</div>
+
+<div class="container-fluid py-5">
+  <div class="container">
+    <div class="row g-5 justify-content-center">
+      <div class="col-lg-8 wow fadeInUp" data-wow-delay="0.5s">
+        <div class="text-center mx-auto mb-5" style="max-width: 600px">
+          <h1 class="display-6 mb-3">Buat Akun Baru</h1>
+          <p>
+            Semua data (Nama, Email, Penyakit) akan diamankan dengan enkripsi.
+          </p>
+        </div>
+
+        <div class="bg-light rounded p-5">
+          <form method="POST">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="username"
+                    placeholder="Username"
+                    required
+                  />
+                  <label>Buat Username</label>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input
+                    type="password"
+                    class="form-control"
+                    name="password"
+                    placeholder="Password"
+                    required
+                  />
+                  <label>Buat Password</label>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <h5 class="mt-3 mb-2 text-muted">
+                  Data Medis (Akan Dienkripsi)
+                </h5>
+              </div>
+
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="name"
+                    placeholder="Full Name"
+                    required
+                  />
+                  <label>Nama Lengkap</label>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input
+                    type="email"
+                    class="form-control"
+                    name="email"
+                    placeholder="Email"
+                    required
+                  />
+                  <label>Alamat Email</label>
+                </div>
+              </div>
+
+              <div class="col-md-12">
+                <div class="form-floating">
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="phone"
+                    placeholder="Phone"
+                    required
+                  />
+                  <label>No. Telepon</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating">
+                  <textarea
+                    class="form-control"
+                    name="complaint"
+                    placeholder="Keluhan"
+                    style="height: 100px"
+                    required
+                  ></textarea>
+                  <label>Keluhan / Penyakit Utama</label>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="form-floating mt-2">
+                  <input
+                    type="password"
+                    class="form-control"
+                    name="key"
+                    placeholder="Key"
+                    required
+                    style="border: 2px solid #dc3545"
+                  />
+                  <label class="text-danger fw-bold"
+                    >Buat Kunci Privat (Harap diingat!)</label
+                  >
+                </div>
+              </div>
+
+              <div class="col-12 mt-4">
+                <button class="btn btn-primary w-100 py-3" type="submit">
+                  Daftar & Enkripsi Data
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
